@@ -1,7 +1,10 @@
-# Environments
+# Environments / secrets
 .env
 .env.*
 !.env.example
+*.key
+*.pem
+secrets/
 
 # Python
 __pycache__/
@@ -10,22 +13,35 @@ __pycache__/
 *.pyd
 *.egg-info/
 *.egg
+build/
+dist/
+.Python
 
 # Virtual envs
 .venv/
 venv/
+env/
 
-# Editors/OS
+# Editors / OS
 .DS_Store
 .idea/
 .vscode/
+*.swp
+Thumbs.db
 
 # Caches
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 .cache/
+.coverage
+.coverage.*
+htmlcov/
 
+# Logs / runtime artifacts
 llm_requests.log
 trading_history.log
 *.log
+logs/
 diary.jsonl
+*.jsonl

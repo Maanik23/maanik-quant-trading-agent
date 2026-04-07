@@ -2,13 +2,9 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Install dependencies directly (no poetry needed)
-RUN pip install --no-cache-dir \
-    hyperliquid-python-sdk \
-    anthropic \
-    python-dotenv \
-    aiohttp \
-    requests
+# Install dependencies (versions pinned in requirements.txt)
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source
 COPY src ./src

@@ -1,0 +1,30 @@
+NOTICE
+======
+
+This repository is a fork of:
+
+    https://github.com/sanketagarwal/hyperliquid-trading-agent
+
+All trading-agent source code under `src/` (decision engine, risk manager,
+indicators, Hyperliquid integration) was authored by the upstream maintainers
+and is reproduced here for the purpose of running and extending the agent.
+
+Modifications by this fork (Maanik Garg, 2026):
+  - Modernized dependency pins for the April 2026 PyPI ecosystem
+  - Bumped default Claude model identifiers to the 4.6 family
+  - Added requirements.txt for non-Poetry installs
+  - Added Dockerfile build using requirements.txt
+  - Added SETUP.md walkthrough (accounts, API keys, rollout plan)
+  - Added CI (GitHub Actions), Dependabot, pre-commit hooks, ruff config
+  - Added smoke tests under tests/
+  - Added SECURITY.md and hardened .gitignore
+  - Added .env validator and Makefile for developer ergonomics
+
+The upstream README contains the line "Use at your own risk. No guarantee of
+returns. This code has not been audited." That disclaimer applies in full to
+this fork as well.
+
+The upstream repository does not currently include a LICENSE file. This fork
+preserves the original source as-is and does not claim copyright over it.
+If you are the upstream author and would prefer this fork be removed or
+re-licensed, please open an issue.

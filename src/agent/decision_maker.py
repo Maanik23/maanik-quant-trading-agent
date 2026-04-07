@@ -19,7 +19,7 @@ class TradingAgent:
         self.model = CONFIG["llm_model"]
         self.client = anthropic.Anthropic(api_key=CONFIG["anthropic_api_key"])
         self.hyperliquid = hyperliquid
-        self.sanitize_model = CONFIG.get("sanitize_model") or "claude-haiku-4-5-20251001"
+        self.sanitize_model = CONFIG.get("sanitize_model") or "claude-haiku-4-5"
         self.max_tokens = int(CONFIG.get("max_tokens") or 4096)
 
     def decide_trade(self, assets, context):

@@ -1,0 +1,45 @@
+# Ruff configuration — fast linter + formatter for Python.
+# Docs: https://docs.astral.sh/ruff
+target-version = "py312"
+line-length = 120
+# We deliberately scope linting to files this fork owns. The upstream `src/`
+# tree is intentionally excluded so we don't drift from upstream by reformatting
+# their code — if you want to refactor upstream, send a PR there first.
+extend-exclude = [
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    "src",
+]
+
+[lint]
+# Conservative ruleset — we are layering CI on top of an existing codebase,
+# so we enable the high-signal rules and skip the noisy ones.
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes (unused imports / vars)
+    "W",   # pycodestyle warnings
+    "I",   # isort (import ordering)
+    "B",   # flake8-bugbear (likely bugs)
+    "UP",  # pyupgrade (modern syntax)
+    "S",   # flake8-bandit (security)
+    "RUF", # ruff-specific rules
+]
+ignore = [
+    "E501",   # line too long — handled by formatter
+    "B008",   # function call in default arg (used for click-style patterns)
+    "S101",   # use of assert (allowed in tests)
+    "S105",   # possible hardcoded password (false positives in env names)
+    "S106",
+    "S311",   # pseudo-random — not used for crypto here
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"src/main.py" = ["E402"]  # sys.path manipulation before imports
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

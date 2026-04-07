@@ -1,6 +1,6 @@
-# Hyperliquid AI Trading Agent
+# Maanik Quant Trading Agent
 
-An AI-powered trading agent that uses Claude to analyze markets and execute perpetual futures trades on Hyperliquid. Supports crypto, stocks, commodities, indices, and forex via HIP-3 markets.
+A production-hardened AI trading agent for Hyperliquid perpetual futures. Uses Claude to analyze markets across crypto, stocks, commodities, indices, and forex, with hard-coded risk guardrails, CI, secret scanning, smoke tests, an env validator, and a guided setup walkthrough. New users start at [SETUP.md](SETUP.md).
 
 ## What It Does
 
@@ -115,6 +115,10 @@ When running, serves a local API:
 
 A separate Next.js dashboard is available for real-time PnL and trade monitoring. See the `dashboard/` directory or deploy to Vercel.
 
-## License
+## License & disclaimer
 
 Use at your own risk. No guarantee of returns. This code has not been audited.
+
+## Acknowledgements
+
+Trading-strategy core adapted from open-source prior art; see [NOTICE](NOTICE) for details. Modernization, CI, tests, env validator, Docker, and infrastructure by Maanik Garg (2026).
